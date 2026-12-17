@@ -1,0 +1,43 @@
+services:
+  web:
+    image: eersay/chai-stall:1.0.0
+    build:
+      context: .
+      args:
+        APP_VERSION: 1.0.0
+    container_name: chai-web
+    ports:
+      - "8095:8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg://chai:${POSTGRES_PASSWORD:-chai-sample-pass}@db:5432/chaistall
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - chai-net
+    restart: unless-stopped
+
+  db:
+    image: postgres:17-alpine
+    container_name: chai-db
+    environment:
+      POSTGRES_DB: chaistall
+      POSTGRES_USER: chai
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-chai-sample-pass}   # sample value for the lab
+    volumes:
+      - chai-data:/var/lib/postgresql/data
+    networks:
+      - chai-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U chai -d chaistall"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+networks:
+  chai-net:
+    driver: bridge
+
+volumes:
+  chai-data:

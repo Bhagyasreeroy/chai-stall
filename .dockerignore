@@ -1,0 +1,7 @@
+.git
+.github
+tests
+pytest.ini
+__pycache__
+*.db
+.venv
