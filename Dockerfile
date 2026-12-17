@@ -4,7 +4,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY app.py wsgi.py ./
-ARG APP_VERSION=1.0.0
+ARG APP_VERSION=1.1.0
 ENV APP_VERSION=${APP_VERSION}
 RUN useradd --uid 10001 --no-create-home chai
 USER chai
